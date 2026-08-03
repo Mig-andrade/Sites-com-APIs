@@ -1,0 +1,12 @@
+Locadora - Banco de Dados
+
+Entidades:
+-> Vendedor
+-> Cliente 
+-> Carro
+
+Atributos:
+-Vendedor: idVendedor, CPF, Nome
+-Cliente: idCliente, CPF, Nome, idVendedor (chave estrangeira)
+-Carro: idCarro, modelo, valor, idCliente (chave estrangeira)
+
