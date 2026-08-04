@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Dia 3</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="divTitle">
+            Clima
+        </div>
+        <div class="divForm">
+            <form id="form" action="">
+                <label for="Cidade">De:</label>
+                <select id="Cidade">
+                    <option value="sumare">Sumaré</option>
+                    <option value="nova-odessa">Nova Odessa</option>
+                    <option value="hortolandia">Hortolândia</option>
+                    <option value="americana">Americana</option>
+                    <option value="paulinia">Paulínia</option>
+                    <option value="campinas">Campinas</option>
+                    <option value="monte-mor">Monte Mor</option>
+                    <option value="santa-barbara">Santa Barbara d'Oeste</option>
+                </select>
+                <input type="submit" value="Consultar" id="submit">
+            </form>
+            <div id="clima">
+                <div id="div-clima">
+                    <p><img src="img/cloud.png" id="cloud-icon"><b id="txt-temp"></b>
+                        <img src="img/water.png" id="water-icon"><b id="txt-umid"></b>
+                    </p>
+                </div>
+                <div id="div-minmax">
+                    <p><b id="txt-max"></b></p>
+                    <p><b id="txt-min"></b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
