@@ -48,11 +48,8 @@ const form = document.getElementById('form');
 form.addEventListener('submit', async function (event) {
     event.preventDefault();
 
-    const icone1 = document.getElementById('cloud-icon');
-    const icone2 = document.getElementById('water-icon');
-    icone1.style.display = 'inline';
-    icone2.style.display = 'inline';
-
+    const icone1 = document.getElementById('cloudIcon');
+    const icone2 = document.getElementById('waterIcon');
     let latitude = 0;
     let longitude = 0;
 
@@ -93,10 +90,20 @@ form.addEventListener('submit', async function (event) {
     }
 
     let valor = await buscarClima(latitude, longitude);
-    document.getElementById('txt-temp').innerHTML = `${valor.current.temperature_2m}°C`;
-    document.getElementById('txt-umid').innerHTML = `${valor.current.relative_humidity_2m}%`;
-    document.getElementById('txt-max').innerHTML = `Máxima: ${valor.daily.temperature_2m_max[0]}°C`;
-    document.getElementById('txt-min').innerHTML = `Mínima: ${valor.daily.temperature_2m_min[0]}°C`;
+
+    icone1.style.display = 'inline';
+    icone2.style.display = 'inline';
+
+    for (let i = 0; i < 7; i++) {
+
+        document.getElementById(`temp${i + 1}`).innerHTML = `${valor.daily.temperature_2m_max[i]}°C <b id = "fadedColor">${valor.daily.temperature_2m_min[i]}°C</b>`;
+
+    }
+
+    document.getElementById('txtTemp').innerHTML = `${valor.current.temperature_2m}°C `;
+    document.getElementById('txtUmid').innerHTML = `${valor.current.relative_humidity_2m}%`;
+    document.getElementById('txtMax').innerHTML = `Máxima: ${valor.daily.temperature_2m_max[0]}°C`;
+    document.getElementById('txtMin').innerHTML = `Mínima: ${valor.daily.temperature_2m_min[0]}°C`;
 
 })
 
@@ -114,4 +121,29 @@ async function buscarClima(latitude, longitude) {
         console.error("Erro ao obter dados meteorológicos:", error);
     }
 }
+
+
+
+
+function mostrarDia(diasParaFrente) {
+    const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const dataHoje = new Date();
+    const novaData = new Date(dataHoje);
+
+    novaData.setDate(dataHoje.getDate() + diasParaFrente);
+    const indice = novaData.getDay();
+
+    return dias[indice];
+}
+
+let diaNum = [];
+
+for (let i = 0; i < 7; i++) {
+    diaNum[i] = mostrarDia(i);
+    document.getElementById(`dia${i + 1}`).innerHTML = diaNum[i];
+
+}
+
+
+
 

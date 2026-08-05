@@ -20,49 +20,57 @@ body {
 .divTitle {
     font-size: 2.5rem;
     font-weight: bold;
-    margin-top: -3vw;
-}
-
-.divForm {
     margin-top: 2vw;
 }
 
+
+.divForm {
+    margin-top: 3vh;
+    text-align: center;
+}
+
+#divMinMax {
+    margin-top: 2.5vw;
+}
 #submit {
     padding: 7px;
     margin-left: 30px;
 }
 
-#clima {
-    position: relative;
-    left: 50%;
-}
-
-#cloud-icon {
+#cloudIcon {
     position: absolute;
     margin-top: -15px;
     display: none;
 }
 
-#water-icon {
+#waterIcon {
     position: absolute;
     margin-top: -16px;
     margin-left: 10px;
     display: none;
 }
 
-#div-clima {
+.dia {
+    margin-left: 5vw;
+    position: relative;
+}
+
+#fadedColor {
+    color: rgb(143, 143, 143);
+}
+.temp {
+    margin-left: 2vw;
+}
+#divClima {
     font-size: 1.5rem;
-    margin-left: -155px;
+    margin-top: 2vw;
 }
 
-#txt-temp {
+#txtTemp {
     margin-left: 70px;
 }
 
-#txt-umid {
+#txtUmid {
     margin-left: 70px;
 }
 
-#div-maxmin {
-    margin-left: -4.2vw;
-}
